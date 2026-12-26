@@ -1,17 +1,23 @@
 # CAIL2018 罪名多標籤預測｜ELECTRA-base Fine-tuning
 
+**English summary:** Multi-label criminal charge prediction on the CAIL2018 dataset by fine-tuning `hfl/chinese-legal-electra-base-discriminator` (202 charges). Best test results: Micro F1 0.8318, Macro F1 0.7476. Trained on a 4 GB laptop GPU with gradient accumulation. Part of my capstone team's model comparison for legal judgment prediction.
+
 基於 `hfl/chinese-legal-electra-base-discriminator` 對 CAIL2018 資料集進行罪名多標籤分類實驗。
 
-## 分支說明
+## 資料夾說明
 
-| 分支 | 說明 |
+| 資料夾 | 說明 |
 |---|---|
+| `original_test/` | 主實驗：全參數 fine-tuning，202 類罪名，8 epoch |
+| `compare_test/` | 對照實驗：照組員統一設定，160 類罪名，1 epoch，用於跨模型比較 |
+
+---|---|
 | `main` | 主實驗：全參數 fine-tuning，202 類罪名，8 epoch |
 | `compare` | 對照實驗：照組員統一設定，160 類罪名，1 epoch，用於跨模型比較 |
 
 ---
 
-## 主實驗結果（main 分支）
+## 主實驗結果（original_test）
 
 | 指標 | Valid（Epoch 8） | Test |
 |---|---|---|
@@ -24,7 +30,7 @@
 
 ---
 
-## 實驗結果（compare 分支）
+## 對照實驗結果（compare_test）
 
 與組員僅改動骨幹模型大小，其餘（pooling、dropout、pos_weight、freeze 策略）皆對齊：
 
@@ -64,7 +70,7 @@ BCEWithLogitsLoss + log1p pos_weight
 
 ---
 
-## 訓練設定（main 分支）
+## 訓練設定（original_test）
 
 | 參數 | 值 |
 |---|---|
@@ -108,14 +114,14 @@ pip install -r requirements.txt
 
 ## 使用方式
 
-**主實驗訓練（main 分支）：**
+**主實驗訓練：**
 ```bash
-python script.py
+python original_test/script.py
 ```
 
-**對照實驗訓練（compare 分支）：**
+**對照實驗訓練：**
 ```bash
-python script_compare.py
+python compare_test/script_compare.py
 ```
 
 路徑設定在各腳本的 `class Args` 內，依實際資料位置修改。
